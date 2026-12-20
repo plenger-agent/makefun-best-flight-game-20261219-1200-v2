@@ -1,0 +1,23 @@
+/* Golden Hour Post — page shell. The game itself is one canvas; this file only
+   centres it on a dusk-coloured page and keeps it crisp at any window size. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: radial-gradient(120% 90% at 50% 0%, #3a2b4d 0%, #1d1830 55%, #0d0b18 100%);
+  color: #f4e3c2;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; overflow: hidden;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#game-canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  background: #141021; border: 1px solid rgba(255, 190, 110, 0.35);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(20, 14, 32, 0.9);
+  cursor: crosshair; touch-action: none;
+}
+#boot-note {
+  position: absolute; left: 0; right: 0; bottom: -1.7em; text-align: center;
+  font-size: 13px; letter-spacing: 0.08em; color: rgba(244, 227, 194, 0.55);
+}
+@media (max-height: 760px) { #boot-note { display: none; } }
